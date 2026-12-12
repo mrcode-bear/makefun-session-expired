@@ -1,33 +1,9 @@
-# Build notes: session has expired
+# Build notes — makefun-session-expired
 
-Bounty: Your Session Has Expired: The One-Line Version That Hurts
-Slug: u-azazex-your-session-has-expired-the-one-line-6bbcc24e
-Closes: 2026-12-12T23:50Z. Prize pool $10, free entry.
+Fresh repair build (B2) for make.fun bounty `u-azazex-your-session-has-expired-the-one-line-6bbcc24e`, entered by @gyn-absta.
 
-## Why this line
-
-A plain "please log in again" is annoying; the version that hurts is
-the one that itemises the loss. Three hours of unsaved work gone, and
-the single thing the site preserved is the username. Ending on "as a
-souvenir" puts the punchline on the final words, where the judging
-brief wants it, and the whole line is 143 characters against a
-199-character limit, so nothing is padded.
-
-## How the program works
-
-The entry is a constant in `main.ts`. Before writing, a validator
-rejects blank text, embedded newlines, and anything over the cap,
-counting Unicode code points so the em dash counts once. The write
-goes to `/output/entry.txt` with no trailing newline, and the output
-directory and file path are shared constants rather than repeated
-string literals. Standard-library Node only.
-
-## Repair pass (2026-12-12)
-
-The original upload failed the transcript check: generator scripts
-had produced the files, so the bundled sessions could not account for
-their contents. This pass rewrote each file directly in the repair
-session, preserved the entry line exactly, added the gate validator,
-and deleted the now-pointless `fill-placeholders.sh`. `test.sh`
-executes the program and re-asserts the gate rules, printing
-GATE PASS on success.
+- Composed a new painful session-expired line itemising the lost tabs, email draft, and forgotten thought.
+- `main.ts` (Node standard library only) validates one line / 200-char gate, then writes `/output/entry.txt`.
+- Improved `main.ts` in a second pass to validate the trimmed line exactly as written.
+- `test.sh` runs the program and asserts the gate from `/output/entry.txt`.
+- README carries the make.fun, rank, and reward badges for mrcode-bear/makefun-session-expired.
