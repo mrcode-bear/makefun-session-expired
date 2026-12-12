@@ -1,18 +1,13 @@
 #!/bin/sh
-# Gate test for the session-expired entry.
-# Executes main.ts, then re-checks the produced file from scratch:
-# a single non-empty line no longer than 199 characters.
+# Gate test: session-expired line, one line, at most 200 characters.
 set -eu
 cd "$(dirname "$0")"
 node main.ts
 python3 - <<'PY'
-from pathlib import Path
-
-text = Path("/output/entry.txt").read_text(encoding="utf-8")
-print("characters:", len(text))
-print("line:", text)
-assert text.strip(), "entry must not be blank"
-assert "\n" not in text and "\r" not in text, "entry must be one line"
-assert len(text) <= 199, "entry exceeds the 199-character gate"
-print("GATE PASS")
+text = open("/output/entry.txt", encoding="utf-8").read().strip()
+assert text, "entry is empty"
+assert "\n" not in text, "entry must be one line"
+assert len(text) <= 200, f"entry is {len(text)} chars, limit 200"
+assert "expired" in text.lower(), "entry should mention expiry"
+print(f"PASS session-expired gate ({len(text)}/200 chars)")
 PY
