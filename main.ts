@@ -47,11 +47,14 @@ function validateEntry(line: string): void {
   }
 }
 
-/** Validate the line, then write it out exactly as authored. */
+/** Validate the line, then write it out exactly as authored.
+ *  Also prints the character count against the cap, which makes
+ *  manual runs self-checking without opening the output file. */
 function main(): void {
   validateEntry(ENTRY_LINE);
   mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(OUTPUT_FILE, ENTRY_LINE, "utf8");
+  console.log(`wrote ${[...ENTRY_LINE].length}/${MAX_CHARS} characters to ${OUTPUT_FILE}`);
 }
 
 main();
