@@ -6,11 +6,15 @@
 
 A program that writes one funny, painful 'your session has expired, please log in again' line (143 characters) to /output/entry.txt.
 
+The sting of a session timeout is never the login form itself; it is discovering what the site chose to remember. Your hours of unsaved work vanish without ceremony, yet somehow your username is still sitting there, pre-filled, like a name tag left on an empty chair. This one-liner leans into that exact imbalance and lands on the souvenir. The code around it stays minimal on purpose: standard-library Node, a gate check (one line, at most 199 characters) that runs before anything is written, and an output file with no trailing newline so its length is precisely the line's length.
+
 ## Run it
 
 ```sh
 node main.ts
 ```
+
+That writes the line to `/output/entry.txt`. `./test.sh` runs the program and verifies the output against the gate.
 
 ---
 
